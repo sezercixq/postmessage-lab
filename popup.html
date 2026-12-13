@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>PostMessage Lab</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { width: 480px; max-height: 560px; overflow-y: auto; margin: 0; padding: 10px;
+        font: 12px/1.4 system-ui, sans-serif; background: #15161a; color: #e5e7eb; }
+      h1 { font-size: 13px; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
+      h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #9ca3af; margin: 14px 0 6px; }
+      button { font: inherit; background: #27293a; color: #e5e7eb; border: 1px solid #3a3d52; border-radius: 4px;
+        padding: 3px 8px; cursor: pointer; }
+      button:hover { background: #343752; }
+      button.danger { border-color: #7f1d1d; color: #fca5a5; }
+      article { border: 1px solid #2a2c3a; border-radius: 5px; padding: 6px 8px; margin-bottom: 6px; background: #1b1d27; }
+      .badge { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 10px; margin-right: 6px; }
+      .badge.no-check { background: #7f1d1d; color: #fecaca; }
+      .badge.weak { background: #78350f; color: #fde68a; }
+      .badge.checked { background: #14532d; color: #bbf7d0; }
+      .badge.out { background: #1e3a8a; color: #bfdbfe; }
+      .badge.in { background: #312e81; color: #ddd6fe; }
+      .meta { color: #9ca3af; font-size: 10.5px; }
+      pre { white-space: pre-wrap; word-break: break-all; background: #0f1016; border-radius: 4px; padding: 5px;
+        margin: 4px 0 0; max-height: 70px; overflow-y: auto; font-size: 10.5px; }
+      .empty { color: #6b7280; font-style: italic; }
+      textarea, input { font: inherit; width: 100%; box-sizing: border-box; background: #0f1016; color: #e5e7eb;
+        border: 1px solid #2a2c3a; border-radius: 4px; padding: 4px; margin-top: 4px; }
+      .row { display: flex; gap: 6px; margin-top: 4px; align-items: center; }
+      select { font: inherit; background: #0f1016; color: #e5e7eb; border: 1px solid #2a2c3a; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <h1><span>PostMessage Lab</span><button id="clear" class="danger">Clear</button></h1>
+
+    <h2>Send a custom message</h2>
+    <select id="frameSelect"></select>
+    <textarea id="customData" rows="2" placeholder='Data (JSON or plain text), e.g. {"type":"ping"}'></textarea>
+    <div class="row">
+      <input id="customOrigin" placeholder="Target origin (default *)" />
+      <button id="customSend">Send</button>
+    </div>
+
+    <h2>Listeners found</h2>
+    <div id="listeners"><p class="empty">None yet — reload the page with the popup closed, then reopen.</p></div>
+
+    <h2>Message traffic</h2>
+    <div id="messages"><p class="empty">None yet.</p></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
